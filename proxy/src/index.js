@@ -57,75 +57,6 @@ async function fetchOperatorGyms(operator) {
   }
 }
 
-// Fitness first has a pagination limit
-// we have to iterate through all pages to fetch all gyms
-async function fetchFitnessFirstGyms(operator) {
-
-  const allFitnessFirstRawData = [];
-  let url = operator.gymListUrl;
-  const MAX_SKIP_ATTEMPTS = 5;
-
-  // collect all data
-  while (url) {
-    try {
-      const response = await fetch(url, {
-        headers: operator.gymListHeaders
-      });
-
-      if (!response.ok) {
-        console.warn(`Failed to fetch from ${url}: ${response.status} ${response.statusText}`);
-
-        // Try to skip past the bad range with small increments
-        let skipAttempts = 0;
-        let skipUrl = url;
-        const currentOffset = extractOffsetFromUrl(url);
-
-        while (skipAttempts < MAX_SKIP_ATTEMPTS) {
-          skipAttempts++;
-          const nextOffset = currentOffset + (10 * skipAttempts);
-          skipUrl = `${operator.gymListUrl}?page[offset]=${nextOffset}&page[limit]=50`;
-
-          console.log(`Skipping range... attempt ${skipAttempts}: trying offset ${nextOffset}`);
-
-          const skipResponse = await fetch(skipUrl, { headers: operator.gymListHeaders });
-          if (skipResponse.ok) {
-            console.log(`Found working offset: ${nextOffset}`);
-            url = skipUrl;
-            break;
-          }
-        }
-
-        if (skipAttempts >= MAX_SKIP_ATTEMPTS) {
-          console.log(`Unable to skip past the bad range after ${MAX_SKIP_ATTEMPTS} attempts. Ending pagination.`);
-          url = null;
-        }
-        continue;
-      }
-
-      const pageData = await response.json();
-      url = pageData.links?.next?.href || null;
-
-      allFitnessFirstRawData.push(...pageData.data);
-
-      } catch (error) {
-          console.error(`Error fetching gyms for operator ${operator.name}:`, error);
-          url = null;
-      }
-    }
-
-  const transformer = LIST_TRANSFORMERS[operator.id];
-  const gymList = transformer(allFitnessFirstRawData);
-
-  return gymList;
-
-}
-
-function extractOffsetFromUrl(url) {
-  const match = url.match(/page%5Boffset%5D=(\d+)|page\[offset\]=(\d+)/);
-  return match ? parseInt(match[1] || match[2]) : 0;
-}
-
-
 async function fetchAllGyms(env) {
   const allGyms = [];
 
@@ -133,11 +64,7 @@ async function fetchAllGyms(env) {
     try {
         let gyms;
 
-        if (operator.id === 'fitness-first') {
-          gyms = await fetchFitnessFirstGyms(operator);
-        } else {
-          gyms = await fetchOperatorGyms(operator);
-        }
+        gyms = await fetchOperatorGyms(operator);
 
       allGyms.push(...gyms);
       } catch (error) {
