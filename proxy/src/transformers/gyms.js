@@ -92,10 +92,10 @@ const RSG_BRAND_RULES = [
   export function transformFitnessFirst(rawData) {
     const brand = 'fitness-first';
     return rawData.map(gym => ({
-      gymId: gym.attributes.field_magicline_studio_id,
-      gymName: `Fitness First ${gym.attributes.title}`,
-      location: gym.attributes.title,
-      city: gym.attributes.field_address.locality,
+      gymId: gym.provider.studioId,
+      gymName: `Fitness First ${gym.name}`,
+      location: gym.name,
+      city: gym.address.city,
       operatorId: 'fitness-first',
       brand,
       logoUrl: BRAND_LOGOS[brand] ?? null,
