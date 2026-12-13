@@ -23,6 +23,7 @@ const RSG_BRAND_RULES = [
     { prefix: 'FIT STAR',              brand: null },
     { prefix: 'Testing',               brand: null },
     { prefix: 'Ai Verwaltung',         brand: null },
+    { prefix: '',                      brand: 'Ai Fitness' }, // catch-all, must stay last (some gyms don't have the 'all inclusive' prefix in the name)
   ];
 
   const CLEVERFIT_BRAND_RULES = [
@@ -42,7 +43,6 @@ const RSG_BRAND_RULES = [
     { prefix: 'VK BODYFIT',                         brand: null },
     { prefix: 'PK Fitness',                         brand: null },
     { prefix: 'Headquarter',                        brand: null },
-
   ]
   
   function extractBrand(studioName, rules) {
