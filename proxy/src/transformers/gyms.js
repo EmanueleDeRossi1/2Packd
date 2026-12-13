@@ -16,11 +16,12 @@ const RSG_BRAND_RULES = [
   ];
 
   const BESTFIT_BRAND_RULES = [
-    { prefix: 'Ai Fitness',    brand: 'Ai Fitness' },
-    { prefix: 'AI Fitness',    brand: 'Ai Fitness' },
-    { prefix: 'FIT STAR',      brand: null },
-    { prefix: 'Testing',       brand: null },
-    { prefix: 'Ai Verwaltung', brand: null },
+    { prefix: 'Ai Fitness',            brand: 'Ai Fitness' },
+    { prefix: 'AI Fitness',            brand: 'Ai Fitness' },
+    { prefix: 'all inclusive Fitness', brand: 'Ai Fitness' },
+    { prefix: 'FIT STAR',              brand: null },
+    { prefix: 'Testing',               brand: null },
+    { prefix: 'Ai Verwaltung',         brand: null },
   ];
 
   const CLEVERFIT_BRAND_RULES = [
