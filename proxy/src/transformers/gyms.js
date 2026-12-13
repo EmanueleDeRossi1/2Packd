@@ -2,17 +2,18 @@ import { BRAND_LOGOS } from '../logos.js';
 
 // brand: null means the gym is excluded from the list
 const RSG_BRAND_RULES = [
-    { prefix: 'McFIT',              brand: 'McFIT' },
-    { prefix: 'KLUB McFIT',         brand: 'KLUB McFIT' },
-    { prefix: 'JOHN REED',          brand: 'John Reed' },
-    { prefix: 'John Reed',          brand: 'John Reed' },
-    { prefix: "JOHN & JANE'S",      brand: null },
-    { prefix: "Gold's Gym",         brand: "Gold's Gym" },
-    { prefix: 'High5 Ghost Studio', brand: null },
-    { prefix: 'ALDI SPORTS',        brand: null },
-    { prefix: 'HEIMAT',             brand: null },
-    { prefix: 'RSG Group',          brand: null },
-    { prefix: 'Zentrale',           brand: null },
+    { prefix: 'McFIT',                      brand: 'McFIT' },
+    { prefix: 'KLUB McFIT',                 brand: 'KLUB McFIT' },
+    { prefix: 'JOHN REED',                  brand: 'John Reed' },
+    { prefix: 'John Reed',                  brand: 'John Reed' },
+    { prefix: "Gold's Gym",                 brand: "Gold's Gym" },
+    { prefix: "JOHN & JANE'S",              brand: null },
+    { prefix: 'Klub McFIT Berlin-Neukölln', brand: null },
+    { prefix: 'High5 Ghost Studio',         brand: null },
+    { prefix: 'ALDI SPORTS',                brand: null },
+    { prefix: 'HEIMAT',                     brand: null },
+    { prefix: 'RSG Group',                  brand: null },
+    { prefix: 'Zentrale',                   brand: null },
   ];
 
   const BESTFIT_BRAND_RULES = [
@@ -30,11 +31,15 @@ const RSG_BRAND_RULES = [
     { prefix: 'clever fit',                         brand: 'Clever Fit' },
     { prefix: 'clever Fit',                         brand: 'Clever Fit' },
     { prefix: 'CleverFit',                          brand: 'Clever Fit' },
+    { prefix: 'clever-fit',                         brand: 'Clever Fit' },
     { prefix: 'cf',                                 brand: 'Clever Fit' },
-    { prefix: 'CF',                                 brand: null }, // Only one gym, doesn't show occupancy
-    { prefix: 'redfit',                             brand: 'Clever Fit' }, // Only one gym, kept under Clever Fit for simplicity
-    { prefix: 'clever fit Österreich - Verwaltung', brand: null},
-    { prefix: 'VK BODYFIT',                         brand: null},
+    { prefix: 'PureClub',                           brand: 'Clever Fit' }, // 6 new gyms are now called PureClub, kept under Clever Fit for simplicity
+    { prefix: 'Social Club',                        brand: 'Clever Fit' }, // 1 new gym is now called Social Club, kept under Clever Fit for simplicity
+    { prefix: 'PRIME CLUB',                         brand: 'Clever Fit' }, // 1 new gym is now called PRIME CLUB, kept under Clever Fit for simplicity
+    { prefix: 'ϲlever fit Partnerstudio',           brand: null },
+    { prefix: 'CF',                                 brand: null },
+    { prefix: 'clever fit Österreich - Verwaltung', brand: null },
+    { prefix: 'VK BODYFIT',                         brand: null },
     { prefix: 'PK Fitness',                         brand: null },
     { prefix: 'Headquarter',                        brand: null },
 
