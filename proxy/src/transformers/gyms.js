@@ -122,4 +122,7 @@ const RSG_BRAND_RULES = [
           operatorId: 'clever-fit',
           brand,
           logoUrl: BRAND_LOGOS[brand] ?? null,
-        }})};
+        };
+      })
+      .filter(gym => gym.brand !== null);
+  }
