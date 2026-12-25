@@ -89,19 +89,6 @@ const RSG_BRAND_RULES = [
       .filter(gym => gym.brand !== null);
   }
 
-  export function transformFitnessFirst(rawData) {
-    const brand = 'fitness-first';
-    return rawData.map(gym => ({
-      gymId: gym.provider.studioId,
-      gymName: `Fitness First ${gym.name}`,
-      location: gym.name,
-      city: gym.address.city,
-      operatorId: 'fitness-first',
-      brand,
-      logoUrl: BRAND_LOGOS[brand] ?? null,
-    }));
-  }
-
   export function transformFitX(rawData) {
     const brand = 'fitx';
     return rawData.map(gym => ({

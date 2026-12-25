@@ -12,17 +12,6 @@ export function nullFutureOccupancy(slots) {
     );
 }
 
-export function transformFitnessFirstOccupancy(rawData) {
-    if (!rawData || !rawData.data || !rawData.data.items) return [];
-    
-    return rawData.data.items.map(item => ({
-        startTime: item.startTime,
-        endTime: item.endTime,
-        occupancy: item.percentage,
-        isCurrent: item.isCurrent
-    }));
-}
-
 export function transformFitXOccupancy(rawData) {
     if (!rawData || !rawData.items) return [];
     

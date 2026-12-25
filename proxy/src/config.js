@@ -1,14 +1,5 @@
 export const OPERATORS = [
     {
-      id: 'fitness-first',
-      name: 'Fitness First',
-      gymListUrl: 'https://files.fittec.io/files/fitcloud-configs/data/fitness-first/studios/all-studios.json',
-      occupancyUrl: 'https://www.fitnessfirst.de/club/api/checkins/{gymId}',
-      gymListHeaders: {},
-      occupancyHeaders: {},
-      timeout: 10000
-    },
-    {
       id: 'fitx',
       name: 'FitX',
       gymListUrl: 'https://mein.fitx.de/nox/public/v1/studios',

@@ -1,6 +1,5 @@
 import { OPERATORS } from './config.js';
 import {
-  transformFitnessFirst,
   transformFitX,
   transformRSG,
   transformBestFit,
@@ -8,7 +7,6 @@ import {
 } from './transformers/gyms.js';
 
 import {
-  transformFitnessFirstOccupancy,
   transformFitXOccupancy,
   transformRSGOccupancy,
   transformBestFitOccupancy,
@@ -17,7 +15,6 @@ import {
 } from './transformers/occupancy.js';
 
 const LIST_TRANSFORMERS = {
-  'fitness-first': transformFitnessFirst,
   'fitx': transformFitX,
   'rsg-group': transformRSG,
   'bestfit': transformBestFit,
@@ -26,7 +23,6 @@ const LIST_TRANSFORMERS = {
 
 
 const OCCUPANCY_TRANSFORMERS = {
-  'fitness-first': transformFitnessFirstOccupancy,
   'fitx': transformFitXOccupancy,
   'rsg-group': transformRSGOccupancy,
   'bestfit': transformBestFitOccupancy,
@@ -131,7 +127,6 @@ async function recordOccupancyHistory(env, gyms) {
 // All runs fire at 21:xx UTC (= 23:xx Berlin in summer, 22:xx in winter),
 // before local midnight while the operator forecast is still populated.
 const OPERATOR_BY_CRON_MINUTE = {
-  0:  'fitness-first',  // 21:00 UTC
   12: 'fitx',           // 21:12 UTC
   24: 'rsg-group',      // 21:24 UTC
   36: 'bestfit',        // 21:36 UTC

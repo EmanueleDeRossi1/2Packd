@@ -8,7 +8,6 @@ It currently supports 1213 total gyms from the following gym chains:
 
 * All Inclusive Fitness
 * FitX
-* Fitness First
 * Gold's Gym
 * John Reed
 * McFit
